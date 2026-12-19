@@ -375,6 +375,54 @@
     .welcome-screen { display:none; }
   }
 
+
+
+  /* Desktop: keep the player setup panel scrollable inside the game frame.
+     The mouse wheel and trackpad can now reach every skateboard and button. */
+  @media (min-width: 701px) {
+    html {
+      min-height: 100%;
+      overflow-y: auto;
+      scrollbar-gutter: stable;
+    }
+    body {
+      min-height: 100vh;
+      height: auto;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      overflow-x: hidden;
+      overflow-y: auto;
+      padding: 18px 0 28px;
+    }
+    .wrap { flex: 0 1 960px; margin: 0 auto; }
+    .overlay {
+      overflow-y: auto;
+      overflow-x: hidden;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      scrollbar-width: thin;
+      scrollbar-color: #ffd27e #28232b;
+    }
+    .panel {
+      max-height: calc(100% - 12px);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      scrollbar-width: thin;
+      scrollbar-color: #ffd27e #28232b;
+      margin: auto 0;
+    }
+    .overlay::-webkit-scrollbar, .panel::-webkit-scrollbar { width: 10px; }
+    .overlay::-webkit-scrollbar-track, .panel::-webkit-scrollbar-track {
+      background: #28232b; border-radius: 10px;
+    }
+    .overlay::-webkit-scrollbar-thumb, .panel::-webkit-scrollbar-thumb {
+      background: #ffd27e; border: 2px solid #28232b; border-radius: 10px;
+    }
+  }
 </style>
 </head>
 <body>
