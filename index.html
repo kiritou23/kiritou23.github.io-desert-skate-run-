@@ -243,9 +243,165 @@
     .character-choice .student-icon { line-height:38px; font-size:32px; }
   }
 
+
+  /* Cross-device page scrolling: keep the full game interface reachable. */
+  html {
+    min-height: 100%;
+    overflow-y: scroll;
+    scrollbar-gutter: stable;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: #c99b52 #29232a;
+  }
+  html::-webkit-scrollbar { width: 10px; }
+  html::-webkit-scrollbar-track { background: #29232a; }
+  html::-webkit-scrollbar-thumb {
+    background: #c99b52;
+    border: 2px solid #29232a;
+    border-radius: 10px;
+  }
+  body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    height: auto;
+    overflow-x: hidden;
+    overflow-y: visible;
+  }
+  @media (min-width: 701px) and (pointer: fine) {
+    body {
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: max(16px, env(safe-area-inset-top)) 0 max(20px, env(safe-area-inset-bottom));
+    }
+    .wrap { margin: 0 auto; }
+  }
+  @media (max-width: 700px), (pointer: coarse) {
+    html { height: auto; }
+    body {
+      display: block !important;
+      height: auto !important;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      overflow-y: visible !important;
+    }
+    .wrap {
+      height: auto !important;
+      min-height: 100dvh;
+      padding-bottom: max(16px, env(safe-area-inset-bottom));
+    }
+  }
+
+
+
+  /* Landscape-only play gate for phones and other touch devices. */
+  .rotate-device-gate { display:none; }
+  @media (orientation: portrait) and (pointer: coarse) {
+    html, body { overflow:hidden !important; height:100% !important; min-height:100% !important; }
+    .rotate-device-gate {
+      position:fixed; inset:0; z-index:2147483647;
+      display:flex; flex-direction:column; align-items:center; justify-content:center;
+      gap:16px; padding:24px; text-align:center;
+      background:#211b25; color:#fff4df;
+      font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    }
+    .rotate-device-gate .rotate-symbol {
+      font-size:clamp(54px,18vw,88px); line-height:1;
+      display:block; animation:rotate-phone-hint 1.8s ease-in-out infinite;
+    }
+    .rotate-device-gate h2 { margin:0; font-size:clamp(23px,6vw,32px); color:#ffd27e; }
+    .rotate-device-gate p { max-width:340px; margin:0; font-size:15px; line-height:1.5; }
+    .rotate-device-gate .rotate-tip { font-size:12px; opacity:.78; }
+  }
+  @keyframes rotate-phone-hint {
+    0%, 15% { transform:rotate(0deg); }
+    55%, 85% { transform:rotate(90deg); }
+    100% { transform:rotate(90deg); }
+  }
+
+
+  /* NESTI welcome screen and separate global leaderboard. */
+  .welcome-screen {
+    position:fixed; inset:0; z-index:10000; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; gap:clamp(8px,2vh,18px);
+    padding: max(14px, env(safe-area-inset-top)) 18px max(14px, env(safe-area-inset-bottom));
+    overflow:auto; background:radial-gradient(ellipse at 50% 42%, #10264a 0%, #050b18 55%, #02040a 100%);
+    color:#fff; text-align:center;
+  }
+  .welcome-screen h1 {
+    margin:0; color:#f4f7ff; font-size:clamp(23px,4.5vw,42px); font-weight:950;
+    letter-spacing:clamp(1px,.5vw,4px); text-shadow:0 3px 0 #12376c, 0 0 18px #1976ff88;
+  }
+  .welcome-logo { display:block; width:min(78vw, 820px); max-height:58vh; object-fit:contain; }
+  .welcome-start {
+    display:block; width:min(48vw,420px); min-width:190px; max-height:24vh; object-fit:contain;
+    cursor:pointer; filter:drop-shadow(0 8px 18px #ff263b55); transition:transform .14s ease,filter .14s ease;
+  }
+  .welcome-start:hover { transform:scale(1.035); filter:drop-shadow(0 10px 22px #ff263b99); }
+  .welcome-start:active { transform:scale(.97); }
+  .welcome-start:focus-visible { outline:3px solid #fff; outline-offset:5px; border-radius:16px; }
+  .leaderboard-launch {
+    position:fixed; z-index:1001; top:12px; right:12px; width:58px; height:58px;
+    display:grid; place-items:center; padding:0; border:2px solid #ffd27e; border-radius:50%;
+    color:#fff; background:linear-gradient(145deg,#263e64,#101a2b); box-shadow:0 4px 0 #070b12,0 0 16px #368bff66;
+  }
+  .leaderboard-launch .globe { font-size:31px; line-height:1; }
+  .leaderboard-launch .crown { position:absolute; top:-9px; right:-7px; font-size:23px; transform:rotate(22deg); filter:drop-shadow(0 2px 1px #000); }
+  .leaderboard-modal {
+    position:fixed; inset:0; z-index:10002; display:none; place-items:center; padding:18px;
+    background:#02050bdc; backdrop-filter:blur(5px);
+  }
+  .leaderboard-card {
+    width:min(92vw,440px); max-height:min(82vh,560px); overflow:auto; padding:22px;
+    border:2px solid #ffd27e; border-radius:18px; color:#fff; text-align:center;
+    background:linear-gradient(145deg,#292638,#111827); box-shadow:0 12px 36px #000a;
+  }
+  .leaderboard-card h2 { margin:0 0 14px; color:#ffd27e; font-size:25px; }
+  .leaderboard-card .leader-row { display:flex; justify-content:space-between; gap:12px; padding:10px 12px; margin:7px 0; border-radius:9px; background:#ffffff12; text-align:left; }
+  .leaderboard-card .leader-row:first-child { border:1px solid #e9bd63; background:#e9bd6322; }
+  .leaderboard-card .leader-rank { color:#ffd27e; font-weight:900; min-width:28px; }
+  .leaderboard-actions { display:flex; justify-content:center; gap:9px; margin-top:16px; }
+  .leaderboard-actions button { min-width:100px; }
+  @media (max-width:700px) and (orientation:landscape) {
+    .welcome-screen { gap:5px; padding:7px 12px; }
+    .welcome-screen h1 { font-size:clamp(18px,4.5vh,30px); }
+    .welcome-logo { width:min(64vw,620px); max-height:57vh; }
+    .welcome-start { width:min(31vw,300px); max-height:27vh; }
+    .leaderboard-launch { top:7px; right:7px; width:48px; height:48px; }
+    .leaderboard-launch .globe { font-size:26px; }
+    .leaderboard-launch .crown { font-size:19px; }
+  }
+  @media (max-width:700px) and (orientation:portrait) {
+    .welcome-screen { display:none; }
+  }
+
 </style>
 </head>
 <body>
+<div class="rotate-device-gate" role="status" aria-live="polite">
+  <span class="rotate-symbol" aria-hidden="true">📱</span>
+  <h2>TURN YOUR PHONE</h2>
+  <p>Rotate your phone sideways to play Campus Skate Run in landscape mode.</p>
+  <p class="rotate-tip">The game will appear automatically when your screen is horizontal.</p>
+</div>
+<section class="welcome-screen" id="welcomeScreen" aria-label="NESTI welcome screen">
+  <h1>WELCOME TO NESTI</h1>
+  <img class="welcome-logo" src="assets/nesti-welcome.png" alt="NESTI student and engineering logo">
+  <img class="welcome-start" id="welcomeStart" src="assets/start-tag.png" alt="Start game" role="button" tabindex="0" aria-label="Start game">
+</section>
+<button class="leaderboard-launch" id="leaderboardLaunch" type="button" aria-label="Open global leaderboard" title="Global leaderboard">
+  <span class="globe" aria-hidden="true">🌍</span><span class="crown" aria-hidden="true">👑</span>
+</button>
+<div class="leaderboard-modal" id="leaderboardModal" role="dialog" aria-modal="true" aria-labelledby="leaderboardTitle">
+  <div class="leaderboard-card">
+    <h2 id="leaderboardTitle">🌍 GLOBAL LEADERBOARD 👑</h2>
+    <div id="leaderboardContent"><p class="small-note">Loading leaderboard…</p></div>
+    <div class="leaderboard-actions">
+      <button id="leaderboardRefresh" type="button">REFRESH</button>
+      <button id="leaderboardClose" type="button">CLOSE</button>
+    </div>
+  </div>
+</div>
 <div class="wrap">
   <div class="top">
     <h1>🏫 CAMPUS SKATE RUN</h1>
@@ -379,7 +535,7 @@
         const data = doc.data() || {};
         const name = escapeHTML(data.nickname || 'Player');
         const points = Number.isFinite(Number(data.score)) ? Math.floor(Number(data.score)) : 0;
-        return `<div class="small-note">${index + 1}. <b>${name}</b> — ${points}</div>`;
+        return `<div class="leader-row"><span><span class="leader-rank">#${index + 1}</span> <b>${name}</b></span><strong>${points}</strong></div>`;
       }).join('');
       return rows;
     } catch (error) {
@@ -432,6 +588,23 @@
   const titleEl = document.getElementById('panelTitle');
   const textEl = document.getElementById('panelText');
   const startBtn = document.getElementById('startBtn');
+  const welcomeScreen = document.getElementById('welcomeScreen');
+  const welcomeStart = document.getElementById('welcomeStart');
+  const leaderboardModal = document.getElementById('leaderboardModal');
+  const leaderboardContent = document.getElementById('leaderboardContent');
+  async function showLeaderboard() {
+    leaderboardModal.style.display = 'grid';
+    leaderboardContent.innerHTML = '<p class="small-note">Loading leaderboard…</p>';
+    await initFirebase();
+    leaderboardContent.innerHTML = await getLeaderboardMarkup();
+  }
+  document.getElementById('leaderboardLaunch').addEventListener('click', showLeaderboard);
+  document.getElementById('leaderboardClose').addEventListener('click', () => leaderboardModal.style.display = 'none');
+  document.getElementById('leaderboardRefresh').addEventListener('click', showLeaderboard);
+  leaderboardModal.addEventListener('click', event => { if (event.target === leaderboardModal) leaderboardModal.style.display = 'none'; });
+  function enterGameFromWelcome() { welcomeScreen.style.display = 'none'; }
+  welcomeStart.addEventListener('click', enterGameFromWelcome);
+  welcomeStart.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); enterGameFromWelcome(); } });
   const playerNameInput = document.getElementById('playerName');
   playerNameInput.value = playerName;
   const pauseBtn = document.getElementById('pauseBtn');
@@ -591,12 +764,11 @@
         if (scoreNow >= 3000) trophies.push('🥈 YEAR 3');
         if (scoreNow >= 5000) trophies.push('🏆 GRADUATE');
         const rankText = scoreNow >= 5000 ? 'Campus legend' : scoreNow >= 3000 ? 'Top student' : scoreNow >= 1000 ? 'On track' : 'Keep practising';
-        textEl.innerHTML = `<b>${escapeHTML(playerName)}</b> · ${rankText}<div class="result-stats"><div class="result-stat">SCORE<b>${scoreNow}</b></div><div class="result-stat">PERSONAL BEST<b>${best}</b></div><div class="result-stat">COINS THIS RUN<b>+${money}</b></div><div class="result-stat">WALLET<b>${wallet}</b></div></div><div class="trophy-row">${trophies.length ? trophies.map(t => `<span class="trophy">${t}</span>`).join('') : '<span class="small-note">No trophies yet — your first one starts at 500 points.</span>'}</div><div style="margin-top:10px;padding:9px;background:rgba(0,0,0,.22);border-radius:10px;text-align:left"><b style="font-size:12px;color:#ffd27e">GLOBAL LEADERBOARD</b><div id="scoreUploadNote" class="small-note">Submitting your personal best…</div><div id="onlineLeaderboard" class="small-note">Loading…</div></div>`;
+        textEl.innerHTML = `<b>${escapeHTML(playerName)}</b> · ${rankText}<div class="result-stats"><div class="result-stat">SCORE<b>${scoreNow}</b></div><div class="result-stat">PERSONAL BEST<b>${best}</b></div><div class="result-stat">COINS THIS RUN<b>+${money}</b></div><div class="result-stat">WALLET<b>${wallet}</b></div></div><div class="trophy-row">${trophies.length ? trophies.map(t => `<span class="trophy">${t}</span>`).join('') : '<span class="small-note">No trophies yet — your first one starts at 500 points.</span>'}</div><div id="scoreUploadNote" class="small-note" style="margin-top:10px">Submitting your personal best…</div>`;
         submitLeaderboardScore(best).then(result => {
           const note = document.getElementById('scoreUploadNote');
           if (note) note.textContent = result.message;
-          return getLeaderboardMarkup();
-        }).then(markup => { const box = document.getElementById('onlineLeaderboard'); if (box) box.innerHTML = markup; });
+        });
         startBtn.textContent = 'PLAY AGAIN';
         characterPicker.style.display = 'flex';
         document.getElementById('startHint').style.display = 'block';
